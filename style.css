@@ -1,0 +1,132 @@
+/* The look of the app: paper cut-outs in a few loud colours. */
+@font-face {
+  font-family: "RepVision Cutout";
+  src: url("cutout.ttf");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --blue: #2a30e0;
+  --yellow: #ffd21f;
+  --pink: #ff7db4;
+  --ink: #14142b;
+  --ink-soft: #5a5c7a;
+  --paper: #f4f5ff;
+  --cutout: "RepVision Cutout", Impact, sans-serif;
+  --side: clamp(1.25rem, 5vw, 4rem);
+  --page: 70rem;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.0625rem/1.6 system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: var(--blue); text-underline-offset: 0.15em; }
+h1, h2, h3 { font-family: var(--cutout); font-weight: 400; line-height: 1.05; text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.light :focus-visible { outline-color: var(--blue); }
+
+.inner { max-width: calc(var(--page) + 2 * var(--side)); margin-inline: auto; padding-inline: var(--side); }
+
+/* Top bar */
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; padding-block: 1.25rem; }
+.bar a { color: #fff; text-decoration: none; }
+.bar a:hover { text-decoration: underline; }
+.name { font: 1.75rem/1 var(--cutout); padding-block: 0.4rem; }
+.bar nav { display: flex; gap: 1.5rem; }
+.bar nav a { padding-block: 0.5rem; }
+
+/* Start page */
+.hero { display: flex; flex-direction: column; min-height: min(46rem, 100svh); background: var(--blue); color: #fff; overflow: hidden; }
+.hero > * { width: 100%; }
+.hero main { flex: 1; display: grid; }
+.scene { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 3rem; }
+.pitch { align-self: center; padding-block: 2rem 4rem; }
+.pitch h1 { font-size: clamp(3rem, 7vw, 5.75rem); }
+.pitch h1 span { display: block; color: var(--yellow); }
+.pitch p { margin-top: 1.25rem; max-width: 30rem; font-size: 1.1875rem; }
+.pitch .small { font-size: 1rem; }
+
+.button {
+  display: inline-block;
+  margin-top: 1.75rem;
+  padding: 1rem 2rem 0.95rem;
+  background: var(--yellow);
+  color: var(--ink);
+  font: 1.625rem/1.1 var(--cutout);
+  text-decoration: none;
+  clip-path: polygon(1.5% 7%, 99% 0, 100% 93%, 0 100%);
+}
+.button:hover { background: #fff; }
+/* Its edges are cut off, and an outline would be too. */
+.button:focus-visible { outline: none; background: #fff; text-decoration: underline; }
+
+.stage { align-self: end; }
+.counter { display: flex; align-items: end; gap: 1rem; margin-left: 10%; }
+.counter[hidden] { display: none; }
+.counter b { font: clamp(6rem, 14vw, 11rem)/0.8 var(--cutout); color: var(--yellow); font-variant-numeric: tabular-nums; }
+.counter span { display: block; font: clamp(1.25rem, 2.5vw, 1.75rem)/1.15 var(--cutout); }
+.counter button {
+  margin-top: 0.4rem; padding: 0.4rem 0; min-height: 2.75rem;
+  border: 0; background: none; color: #fff; font: inherit; text-decoration: underline;
+  text-underline-offset: 0.2em; cursor: pointer;
+}
+.stage svg { width: 100%; }
+
+.how { padding-block: clamp(3.5rem, 8vw, 6rem); }
+.how h2, .motivators h2, .private h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+.posters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 4vw, 3rem); margin-top: 2rem; padding: 0; list-style: none; }
+.posters img { width: 100%; }
+.posters li:nth-child(odd) img { clip-path: polygon(0 0.8%, 98.5% 0, 100% 99.4%, 1% 100%); }
+.posters li:nth-child(even) img { clip-path: polygon(1.2% 0, 100% 0.9%, 99% 100%, 0 99.2%); }
+.posters p { margin-top: 1rem; }
+
+.motivators { background: var(--pink); padding-block: clamp(3.5rem, 8vw, 6rem); }
+.motivators ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2rem; padding: 0; list-style: none; }
+.motivators li { display: flex; align-items: center; gap: 1rem; padding: 1.25rem; background: #fff; clip-path: polygon(0 3%, 99% 0, 100% 97%, 1% 100%); }
+.motivators img { width: 5rem; flex: none; }
+.motivators h3 { font-size: 1.75rem; }
+.motivators p { line-height: 1.4; }
+
+.private { padding-block: clamp(3.5rem, 8vw, 6rem); }
+.private .inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; }
+.private p { margin-top: 1rem; max-width: 34rem; }
+
+/* Support and privacy */
+.head { background: var(--blue); color: #fff; }
+.head h1 { font-size: clamp(2.75rem, 7vw, 4.5rem); padding-block: 1.5rem 2.25rem; }
+.text { padding-block: 2.5rem 4rem; }
+.text > * { max-width: 42rem; }
+.text h2 { font-size: 1.75rem; margin-top: 2.5rem; }
+.text h2:first-child { margin-top: 0; }
+.text p, .text ul { margin-top: 0.75rem; }
+.text ul { padding-left: 1.25rem; }
+.text .date { margin-top: 0; color: var(--ink-soft); }
+.text .contact { padding: 1.5rem; background: var(--yellow); clip-path: polygon(0 2%, 99.3% 0, 100% 98%, 0.6% 100%); }
+.contact h2 { margin: 0; font-size: 2rem; }
+.contact a { color: var(--ink); font-weight: 700; overflow-wrap: anywhere; }
+
+footer { background: var(--ink); color: #fff; }
+footer .inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 2rem; }
+footer ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; padding: 0; list-style: none; }
+footer a { display: inline-block; padding-block: 0.4rem; color: #fff; }
+footer p { padding-block: 0.4rem; }
+
+@media (max-width: 56rem) {
+  .scene { grid-template-columns: minmax(0, 1fr); }
+  .pitch { padding-block: 1.5rem 2.5rem; }
+  .stage { max-width: 34rem; }
+  .counter { margin-left: 0; }
+  /* The posters slide sideways, from edge to edge. */
+  .slide { margin-inline: calc(-1 * var(--side)); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); }
+  .posters { grid-template-columns: repeat(3, min(17rem, 72vw)); width: max-content; padding-inline: var(--side); }
+  .posters li { scroll-snap-align: start; }
+  .motivators ul, .private .inner { grid-template-columns: minmax(0, 1fr); }
+}
